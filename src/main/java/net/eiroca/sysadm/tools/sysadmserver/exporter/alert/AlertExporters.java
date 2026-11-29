@@ -22,8 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.eiroca.library.core.Registry;
 import net.eiroca.library.system.Logs;
-import net.eiroca.sysadm.tools.sysadmserver.exporter.trace.ElasticTraceExporter;
-import net.eiroca.sysadm.tools.sysadmserver.exporter.trace.ITraceExporter;
 import net.eiroca.sysadm.tools.sysadmserver.exporter.trace.LoggerTraceExporter;
 
 public class AlertExporters {
@@ -33,22 +31,24 @@ public class AlertExporters {
   public static final List<String> defaultExporters = new ArrayList<>();
 
   static {
-    AlertExporters.registry.addEntry(LoggerTraceExporter.ID, LoggerTraceExporter.class.getName());
-    AlertExporters.registry.addEntry(ElasticTraceExporter.ID, ElasticTraceExporter.class.getName());
+    AlertExporters.registry.addEntry(LoggerAlertExporter.ID, LoggerAlertExporter.class.getName());
+    AlertExporters.registry.addEntry(DBAlertExporter.ID, DBAlertExporter.class.getName());
+    AlertExporters.registry.addEntry(HookAlertExporter.ID, HookAlertExporter.class.getName());
+    AlertExporters.registry.addEntry(MailAlertExporter.ID, MailAlertExporter.class.getName());
   }
 
   static {
     AlertExporters.defaultExporters.add(LoggerTraceExporter.ID);
   }
 
-  public static ITraceExporter newInstance(final String name) {
-    ITraceExporter obj = null;
+  public static IAlertExporter newInstance(final String name) {
+    IAlertExporter obj = null;
     try {
-      String clazzName = AlertExporters.registry.value(name);
+      final String clazzName = AlertExporters.registry.value(name);
       if (clazzName != null) {
-        Class<?> clazz = Class.forName(clazzName);
-        Constructor<?> constructor = clazz.getConstructor();
-        obj = (ITraceExporter)constructor.newInstance();
+        final Class<?> clazz = Class.forName(clazzName);
+        final Constructor<?> constructor = clazz.getConstructor();
+        obj = (IAlertExporter)constructor.newInstance();
       }
     }
     catch (InvocationTargetException | ClassNotFoundException | NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException | IllegalArgumentException e) {

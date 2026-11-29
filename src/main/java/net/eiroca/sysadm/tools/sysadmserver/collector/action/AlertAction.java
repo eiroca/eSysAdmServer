@@ -36,7 +36,7 @@ public class AlertAction extends GenericAction {
     final String data = ctx.body();
     int cnt = -1;
     if (LibStr.isEmptyOrNull(data)) {
-      String msg = ctx.queryParam("message");
+      final String msg = ctx.queryParam("message");
       cnt = SystemContext.alertHandler.processAlertsFormMessage(namespace, ctx, msg);
     }
     else {

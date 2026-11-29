@@ -41,10 +41,10 @@ public class TraceExporters {
   public static ITraceExporter newInstance(final String name) {
     ITraceExporter obj = null;
     try {
-      String clazzName = TraceExporters.registry.value(name);
+      final String clazzName = TraceExporters.registry.value(name);
       if (clazzName != null) {
-        Class<?> clazz = Class.forName(clazzName);
-        Constructor<?> constructor = clazz.getConstructor();
+        final Class<?> clazz = Class.forName(clazzName);
+        final Constructor<?> constructor = clazz.getConstructor();
         obj = (ITraceExporter)constructor.newInstance();
       }
     }

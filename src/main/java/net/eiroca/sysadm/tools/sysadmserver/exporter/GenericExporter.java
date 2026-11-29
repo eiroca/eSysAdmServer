@@ -33,7 +33,7 @@ public abstract class GenericExporter<T, C extends IContext> implements IExporte
   protected String param_prefix = null;
   protected String var_prefix = "config_";
 
-  public GenericExporter(String param_prefix) {
+  public GenericExporter(final String param_prefix) {
     super();
     this.param_prefix = param_prefix;
   }
@@ -42,8 +42,8 @@ public abstract class GenericExporter<T, C extends IContext> implements IExporte
   public void setup(final C context) throws Exception {
     context.info(getId(), " setup");
     this.context = context;
-    config.loadConfig(context, param_prefix);
-    config.saveConfig(this, var_prefix, true, true);
+    GenericExporter.config.loadConfig(context, param_prefix);
+    GenericExporter.config.saveConfig(this, var_prefix, true, true);
   }
 
   @Override

@@ -46,7 +46,7 @@ public class AlertHandlerContext extends ServerContext {
 
   protected static transient ContextParameters config = new ContextParameters();
 
-  protected static transient IntegerParameter _validationLevel = new IntegerParameter(AlertHandlerContext.config, "validationLevel", -1);
+  protected static transient IntegerParameter _validationLevel = new IntegerParameter(AlertHandlerContext.config, "validationLevel", 0);
   protected static transient LocalPathParameter _defaultTagPath = new LocalPathParameter(AlertHandlerContext.config, "defaultTagPath", null, SystemConfig.pathGetter);
   protected static transient LocalPathParameter _templatesDir = new LocalPathParameter(AlertHandlerContext.config, "templatesDir", "&templates", SystemConfig.pathGetter);
 

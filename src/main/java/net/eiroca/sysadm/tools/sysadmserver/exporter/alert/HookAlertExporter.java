@@ -28,6 +28,7 @@ import net.eiroca.library.config.parameter.IntegerParameter;
 import net.eiroca.library.config.parameter.StringParameter;
 import net.eiroca.library.core.Helper;
 import net.eiroca.sysadm.tools.sysadmserver.event.Alert;
+import net.eiroca.sysadm.tools.sysadmserver.exporter.GenericExporter;
 import net.eiroca.sysadm.tools.sysadmserver.handler.AlertHandlerContext;
 import net.eiroca.sysadm.tools.sysadmserver.manager.CollectorManager;
 
@@ -35,12 +36,12 @@ public class HookAlertExporter extends GenericAlertExporter {
 
   public static final String ID = "hook".toLowerCase();
 
-  protected static transient StringParameter _hookUrl = new StringParameter(config, "url", null);
-  protected static transient StringParameter _hookType = new StringParameter(config, "type", "application/json");
-  protected static transient StringParameter _hookToken = new StringParameter(config, "token", null);
-  protected static transient StringParameter _hookHeader = new StringParameter(config, "header", "Authorization");
-  protected static transient StringParameter _hookProxyHost = new StringParameter(config, "proxyhost", null);
-  protected static transient IntegerParameter _hookProxyPort = new IntegerParameter(config, "proxypost", 8080);
+  protected static transient StringParameter _hookUrl = new StringParameter(GenericExporter.config, "url", null);
+  protected static transient StringParameter _hookType = new StringParameter(GenericExporter.config, "type", "application/json");
+  protected static transient StringParameter _hookToken = new StringParameter(GenericExporter.config, "token", null);
+  protected static transient StringParameter _hookHeader = new StringParameter(GenericExporter.config, "header", "Authorization");
+  protected static transient StringParameter _hookProxyHost = new StringParameter(GenericExporter.config, "proxyhost", null);
+  protected static transient IntegerParameter _hookProxyPort = new IntegerParameter(GenericExporter.config, "proxyport", 8080);
 
   public String config_type;
   public String config_url;
@@ -51,13 +52,13 @@ public class HookAlertExporter extends GenericAlertExporter {
 
   public transient HttpHost hookProxy = null;
 
-  public HookAlertExporter(String prefix) {
+  public HookAlertExporter(final String prefix) {
     super(prefix);
   }
 
   @Override
   public String getId() {
-    return ID;
+    return HookAlertExporter.ID;
   }
 
   @Override

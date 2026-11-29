@@ -44,6 +44,7 @@ import net.eiroca.sysadm.tools.sysadmserver.exporter.alert.DBAlertExporter;
 import net.eiroca.sysadm.tools.sysadmserver.exporter.alert.GenericAlertExporter;
 import net.eiroca.sysadm.tools.sysadmserver.exporter.alert.HookAlertExporter;
 import net.eiroca.sysadm.tools.sysadmserver.exporter.alert.LoggerAlertExporter;
+import net.eiroca.sysadm.tools.sysadmserver.exporter.alert.MailAlertExporter;
 import net.eiroca.sysadm.tools.sysadmserver.manager.CollectorManager;
 
 public class AlertHandler extends GenericHandler {
@@ -63,11 +64,11 @@ public class AlertHandler extends GenericHandler {
     AlertHandler.SKIP_DATA.add("message");
   }
 
-  public synchronized int processAlertsFormMessage(final String namespace, final Context ctx, String msg) {
+  public synchronized int processAlertsFormMessage(final String namespace, final Context ctx, final String msg) {
     int cnt = 0;
     if (LibStr.isNotEmptyOrNull(msg)) {
       cnt = 1;
-      Alert a = new Alert();
+      final Alert a = new Alert();
       a.message = msg;
       a.severity = EventSeverity.ERROR;
       flush(a);
@@ -108,8 +109,9 @@ public class AlertHandler extends GenericHandler {
           alert.tags.put(key, val);
         }
       }
-      if (context.config_validationLevel >= 0) {
-        for (int i = 0; i < (context.config_validationLevel + 1); i++) {
+      if (context.config_validationLevel > 0) {
+        final int maxLvl = Math.max(context.config_validationLevel, AlertHandler.QUERYDATA.length);
+        for (int i = 0; i < maxLvl; i++) {
           if (alert.tags.get(AlertHandler.QUERYDATA[i]) == null) {
             alert = null;
             break;
@@ -251,6 +253,7 @@ public class AlertHandler extends GenericHandler {
     exporters.add(new LoggerAlertExporter("alert.export.LOG."));
     exporters.add(new DBAlertExporter("alert.export.DB."));
     exporters.add(new HookAlertExporter("alert.export.HOOK."));
+    exporters.add(new MailAlertExporter("alert.export.MAIL."));
     for (final GenericAlertExporter exporter : exporters) {
       exporter.setup(context);
     }

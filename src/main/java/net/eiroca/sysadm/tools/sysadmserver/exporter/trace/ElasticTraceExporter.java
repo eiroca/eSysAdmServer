@@ -31,7 +31,7 @@ import net.eiroca.sysadm.tools.sysadmserver.exporter.GenericExporter;
 
 public class ElasticTraceExporter extends GenericTraceExporter {
 
-  public ElasticTraceExporter(String param_prefix) {
+  public ElasticTraceExporter(final String param_prefix) {
     super(param_prefix);
     // TODO Auto-generated constructor stub
   }
@@ -60,8 +60,6 @@ public class ElasticTraceExporter extends GenericTraceExporter {
   //
   protected ElasticBulk elasticServer = null;
   protected SimpleDateFormat indexDateFormat;
-
-
 
   @Override
   public String getId() {

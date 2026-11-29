@@ -65,18 +65,35 @@ public class UserRoleHandler extends GenericRuleBasedHandler<UserRoleConfig> {
     }
   }
 
+  public String tokenAlias(final String token) {
+    String result = null;
+    if (LibStr.isNotEmptyOrNull(token)) {
+      final int len = token.length() / 4;
+      if (len > 1) {
+        result = token.substring(0, len) + "..." + token.substring(len * 3);
+      }
+      else {
+        result = token.substring(0, 1) + "...";
+      }
+    }
+    else {
+      result = "*";
+    }
+    return result;
+  }
+
   public UserRoleConfig getRole(final Context ctx) {
     final IPAddressString req_ip = new IPAddressString(ctx.ip());
     final String req_token = ctx.req().getHeader(UserRoleHandler.ESYSADM_TOKEN_HEADER);
     for (final UserRoleMapping rule : mapping) {
       final IPAddressString network = rule.getNetwork();
       final String token = rule.getToken();
-      CollectorManager.logger.debug(MessageFormat.format("Checking {0}/{1} with {2}/{3}", req_ip, req_token, network, token));
+      CollectorManager.logger.debug(MessageFormat.format("Checking {1}@{0} with {3}@{2}", req_ip, tokenAlias(req_token), (network == null ? "*" : network), tokenAlias(token)));
       if ((network == null) || (network.contains(req_ip))) {
         if ((token == null) || (token.equals(req_token))) {
           final String role = rule.getRole();
           final UserRoleConfig userRule = rules.get(role);
-          CollectorManager.logger.debug(MessageFormat.format("{0}/{1} -> {2}", req_ip, req_token, role));
+          CollectorManager.logger.debug(MessageFormat.format("{1}@{0} -> {2}", req_ip, tokenAlias(req_token), role));
           CollectorManager.logger.debug("Rule: " + userRule);
           return userRule;
 

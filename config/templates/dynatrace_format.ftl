@@ -78,7 +78,7 @@ ${item}
     <#break>
     <#case "PERFORMANCE"           >  "severity": "WARN",   
     <#break>
-    <#case "RESOURCE_CONTENTION"   >  "severity": "WARB",   
+    <#case "RESOURCE_CONTENTION"   >  "severity": "WARN",   
     <#break>
     <#default                      >  "severity": "ERROR",  
     <#break>

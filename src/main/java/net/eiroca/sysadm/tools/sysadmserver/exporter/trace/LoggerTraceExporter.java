@@ -25,7 +25,7 @@ import net.eiroca.sysadm.tools.sysadmserver.exporter.GenericExporter;
 
 public class LoggerTraceExporter extends GenericTraceExporter {
 
-  public LoggerTraceExporter(String param_prefix) {
+  public LoggerTraceExporter(final String param_prefix) {
     super(param_prefix);
     // TODO Auto-generated constructor stub
   }

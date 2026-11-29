@@ -27,7 +27,7 @@ import net.eiroca.library.system.IContext;
 import net.eiroca.sysadm.tools.sysadmserver.exporter.trace.ITraceExporter;
 import net.eiroca.sysadm.tools.sysadmserver.exporter.trace.TraceExporters;
 
-public class TraceConsumer implements IContextEnabled, Runnable {
+public class TraceConsumer implements IContextEnabled<IContext>, Runnable {
 
   private static final String CONFIG_PREFIX = null;
 
@@ -45,7 +45,7 @@ public class TraceConsumer implements IContextEnabled, Runnable {
   protected Map<String, String> alias;
 
   private static List<ITraceExporter> exporters = new ArrayList<>();
-  
+
   static {
     for (final String name : TraceExporters.registry.getNames()) {
       TraceConsumer.exporters.add(TraceExporters.newInstance(name));

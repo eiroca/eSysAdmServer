@@ -96,6 +96,7 @@ public final class SystemContext {
 
   private static void stopManagers() throws Exception {
     SystemContext.logger.info("Stopping managers");
+    if (SystemContext.managers == null) { return; }
     for (final ISysAdmManager manager : SystemContext.managers) {
       if (manager.isStarted()) {
         try {
@@ -106,6 +107,7 @@ public final class SystemContext {
         }
       }
     }
+
   }
 
   private static void initHandlers(final Properties config) throws Exception {
@@ -184,7 +186,10 @@ public final class SystemContext {
   public static void done() {
     try {
       SystemContext.logger.info("Stopping consumer");
-      SystemContext.consumer_metrics.teardown();
+      if (SystemContext.consumer_metrics != null) {
+        SystemContext.consumer_metrics.teardown();
+        SystemContext.consumer_metrics = null;
+      }
       SystemContext.stopManagers();
     }
     catch (final Exception e) {
@@ -192,7 +197,10 @@ public final class SystemContext {
     }
     try {
       SystemContext.logger.info("Stopping scheduler");
-      SystemContext.scheduler.stop();
+      if (SystemContext.scheduler != null) {
+        SystemContext.scheduler.stop();
+        SystemContext.scheduler = null;
+      }
     }
     catch (final Exception e) {
       SystemContext.logger.error("SystemError: ", e);

@@ -32,9 +32,9 @@ import net.eiroca.sysadm.tools.sysadmserver.manager.CollectorManager;
 
 public abstract class GenericAlertExporter extends GenericExporter<Alert, AlertHandlerContext> {
 
-  protected static transient BooleanParameter _hookEnabled = new BooleanParameter(GenericExporter.config, "enabled", true);
+  protected static transient BooleanParameter _hookEnabled = new BooleanParameter(GenericExporter.config, "enabled", false);
   protected static transient StringParameter _hookTemplate = new StringParameter(GenericExporter.config, "template", null);
-  protected static transient BooleanParameter _prettyJson = new BooleanParameter(config, "prettyJson", false);
+  protected static transient BooleanParameter _prettyJson = new BooleanParameter(GenericExporter.config, "prettyJson", false);
 
   public Boolean config_enabled;
   public String config_template;
@@ -69,8 +69,12 @@ public abstract class GenericAlertExporter extends GenericExporter<Alert, AlertH
           msg = dstOut.getBuffer().toString();
           if (prettyPrint) {
             final JsonObject json = context.getJson(msg);
-            if (json == null) { return null; }
-            msg = json.toString();
+            if (json == null) {
+              msg = null;
+            }
+            else {
+              msg = json.toString();
+            }
           }
           CollectorManager.logger.debug("Transformed alert: " + msg);
         }

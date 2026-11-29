@@ -33,21 +33,23 @@ public class eSysAdmServer {
   private static final int SLEEPTIME = 5 * 1000;
 
   public static void main(final String[] args) {
-    boolean inited = false;
     try {
       eSysAdmServer.listClassPath();
       Path confPath = eSysAdmServer.getConfigPath(args);
       if (confPath == null) {
         confPath = Paths.get("eSysAdmServer.config");
-        if (!Files.exists(confPath)) confPath = null;
+        if (!Files.exists(confPath)) {
+          confPath = null;
+        }
       }
       if (confPath == null) {
         confPath = Paths.get("config", "eSysAdmServer.config");
-        if (!Files.exists(confPath)) confPath = null;
+        if (!Files.exists(confPath)) {
+          confPath = null;
+        }
       }
       if (confPath == null) { throw new IOException("Configuration File Missing"); }
       SystemContext.init(confPath);
-      inited = true;
       while (true) {
         SystemContext.scheduler.logStat();
         Helper.sleep(eSysAdmServer.SLEEPTIME);
@@ -60,7 +62,7 @@ public class eSysAdmServer {
       SystemContext.logger.error(Helper.getExceptionAsString("Fatal error: ", e, false), e);
     }
     finally {
-      if (inited) SystemContext.done();
+      SystemContext.done();
     }
   }
 

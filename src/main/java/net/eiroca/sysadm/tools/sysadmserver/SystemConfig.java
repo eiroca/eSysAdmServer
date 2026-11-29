@@ -38,17 +38,11 @@ public final class SystemConfig {
 
   public static Path configPath = null;
 
-  public  static final LocalPathGetter pathGetter = new LocalPathGetter() {
-
-    @Override
-    public Path getPath() {
-      return configPath;
-    }
-  };
+  public static final LocalPathGetter pathGetter = () -> SystemConfig.configPath;
 
   // Global
-  protected static PathParameter _lockfile = new LocalPathParameter(SystemConfig.config, "lockfile", SystemConfig.ME + ".lock", pathGetter);
-  protected static StringParameter _hostname = new HostnameParameter(SystemConfig.config, "hostname", "locahost");
+  protected static PathParameter _lockfile = new LocalPathParameter(SystemConfig.config, "lockfile", SystemConfig.ME + ".lock", SystemConfig.pathGetter);
+  protected static StringParameter _hostname = new HostnameParameter(SystemConfig.config, "hostname", "localhost");
   protected static BooleanParameter _dryrun = new BooleanParameter(SystemConfig.config, "dryrun", false);
   // Scheduler
   protected static IntegerParameter _schedulerWorkers = new IntegerParameter(SystemConfig.config, "scheduler.workers", 4);
@@ -56,27 +50,27 @@ public final class SystemConfig {
   protected static BooleanParameter _collector_enabled = new BooleanParameter(SystemConfig.config, "collector.enabled", true);
   protected static IntegerParameter _collector_port = new IntegerParameter(SystemConfig.config, "collector.port", 1972);
   // HostGroup
-  protected static PathParameter _hostgroup_path = new LocalPathParameter(SystemConfig.config, "hostgroups.path", "hostgroups.config", pathGetter);
+  protected static PathParameter _hostgroup_path = new LocalPathParameter(SystemConfig.config, "hostgroups.path", "hostgroups.config", SystemConfig.pathGetter);
   protected static StringParameter _hostgroup_tag_prefix = new StringParameter(SystemConfig.config, "hostgroups.tag-prefix", "#");
   // KeyStore
-  protected static PathParameter _keystore_path = new LocalPathParameter(SystemConfig.config, "keystore.path", "keystore.config", pathGetter);
+  protected static PathParameter _keystore_path = new LocalPathParameter(SystemConfig.config, "keystore.path", "keystore.config", SystemConfig.pathGetter);
   // Alias
-  protected static PathParameter _alias_path = new LocalPathParameter(SystemConfig.config, "alias.path", "alias.config", pathGetter);
+  protected static PathParameter _alias_path = new LocalPathParameter(SystemConfig.config, "alias.path", "alias.config", SystemConfig.pathGetter);
   // Rule Engine
-  protected static PathParameter _rule_engine_path = new LocalPathParameter(SystemConfig.config, "rule-engine.path", "rule-engine.config", pathGetter);
+  protected static PathParameter _rule_engine_path = new LocalPathParameter(SystemConfig.config, "rule-engine.path", "rule-engine.config", SystemConfig.pathGetter);
   // User Roles
-  protected static PathParameter _user_roles_path = new LocalPathParameter(SystemConfig.config, "user-roles.path", "roles", pathGetter);
+  protected static PathParameter _user_roles_path = new LocalPathParameter(SystemConfig.config, "user-roles.path", "roles", SystemConfig.pathGetter);
   protected static StringParameter _user_roles_default = new StringParameter(SystemConfig.config, "user-roles.default", "guest");
-  protected static PathParameter _user_roles_mapping_path = new LocalPathParameter(SystemConfig.config, "user-roles.mapping.path", "user-role.mapping", pathGetter);
+  protected static PathParameter _user_roles_mapping_path = new LocalPathParameter(SystemConfig.config, "user-roles.mapping.path", "user-role.mapping", SystemConfig.pathGetter);
   // Monitors
-  protected static PathParameter _monitors_path = new LocalPathParameter(SystemConfig.config, "monitors.path", "monitors", pathGetter);
-  protected static PathParameter _monitors_default_path = new LocalPathParameter(SystemConfig.config, "monitors.default.path", "monitor-default.config", pathGetter);
+  protected static PathParameter _monitors_path = new LocalPathParameter(SystemConfig.config, "monitors.path", "monitors", SystemConfig.pathGetter);
+  protected static PathParameter _monitors_default_path = new LocalPathParameter(SystemConfig.config, "monitors.default.path", "monitor-default.config", SystemConfig.pathGetter);
   // Consumers
   protected static IntegerParameter _consumers_sleeptime = new IntegerParameter(SystemConfig.config, "consumers.sleeptime", 10);
   // Traces
-  protected static PathParameter _trace_rules_path = new LocalPathParameter(SystemConfig.config, "trace-rules.path", "traces", pathGetter);
+  protected static PathParameter _trace_rules_path = new LocalPathParameter(SystemConfig.config, "trace-rules.path", "traces", SystemConfig.pathGetter);
   // Tasks
-  protected static PathParameter _task_rules_path = new LocalPathParameter(SystemConfig.config, "task-rules.path", "tasks", pathGetter);
+  protected static PathParameter _task_rules_path = new LocalPathParameter(SystemConfig.config, "task-rules.path", "tasks", SystemConfig.pathGetter);
 
   public Path lockfile;
   public String hostname;

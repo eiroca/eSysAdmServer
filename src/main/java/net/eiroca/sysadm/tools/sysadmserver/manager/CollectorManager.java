@@ -112,10 +112,10 @@ public class CollectorManager extends GenericManager implements Consumer<Javalin
     serverConfig.routes.post(String.format("/rest/log/{%s}", GenericHandler.PARAM_NAMESPACE), traceAction);
 
     final TaskAction taskAction = new TaskAction();
-    serverConfig.routes.get(String.format("/api/v1/task/{%s}/{%s}", GenericHandler.PARAM_NAMESPACE, TaskHandler.PARAM_ID), taskAction);
-    serverConfig.routes.get(String.format("/rest/task/{%s}/{%s}", GenericHandler.PARAM_NAMESPACE, TaskHandler.PARAM_ID), taskAction);
-    serverConfig.routes.get(String.format("/api/v1/task/{%s}", TaskHandler.PARAM_ID), taskAction);
-    serverConfig.routes.get(String.format("/rest/task/{%s}", TaskHandler.PARAM_ID), taskAction);
+    serverConfig.routes.post(String.format("/api/v1/task/{%s}/{%s}", GenericHandler.PARAM_NAMESPACE, TaskHandler.PARAM_ID), taskAction);
+    serverConfig.routes.post(String.format("/rest/task/{%s}/{%s}", GenericHandler.PARAM_NAMESPACE, TaskHandler.PARAM_ID), taskAction);
+    serverConfig.routes.post(String.format("/api/v1/task/{%s}", TaskHandler.PARAM_ID), taskAction);
+    serverConfig.routes.post(String.format("/rest/task/{%s}", TaskHandler.PARAM_ID), taskAction);
 
     serverConfig.routes.exception(Exception.class, this);
   }

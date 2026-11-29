@@ -41,7 +41,7 @@ abstract public class GenericRuleBasedHandler<RuleType> extends GenericHandler {
   protected void loadRules(final Path rules_path) throws IOException {
     rules.clear();
     final Stream<Path> roleConfigs = Files.find(rules_path, 1, (filePath, fileAttr) -> {
-      final boolean ok = fileAttr.isRegularFile() && filePath.toString().endsWith(RULE_FILEEXT);
+      final boolean ok = fileAttr.isRegularFile() && filePath.toString().endsWith(GenericRuleBasedHandler.RULE_FILEEXT);
       return ok;
     });
     roleConfigs.forEach(path -> loadRule(path));
@@ -55,7 +55,8 @@ abstract public class GenericRuleBasedHandler<RuleType> extends GenericHandler {
   protected void loadRule(final Path confPath) {
     try {
       String name = confPath.getFileName().toString();
-      name = name.substring(0, name.length() - RULE_FILEEXT.length());
+      name = name.substring(0, name.length() - GenericRuleBasedHandler.RULE_FILEEXT.length());
+      GenericRuleBasedHandler.logger.debug("loading rule " + name);
       if (LibStr.isNotEmptyOrNull(name)) {
         final Properties config = Helper.loadProperties(confPath.toString(), false);
         final RuleType rule = createRule(name, config);
@@ -63,7 +64,7 @@ abstract public class GenericRuleBasedHandler<RuleType> extends GenericHandler {
           rules.put(name, rule);
         }
         else {
-          GenericRuleBasedHandler.logger.warn("Unalble to create task " + name);
+          GenericRuleBasedHandler.logger.warn("Unable to create rule " + name);
         }
       }
     }

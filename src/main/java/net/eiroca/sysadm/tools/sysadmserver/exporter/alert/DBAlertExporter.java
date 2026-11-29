@@ -138,4 +138,10 @@ public class DBAlertExporter extends GenericAlertExporter {
     }
   }
 
+  @Override
+  public void teardown() throws Exception {
+    super.teardown();
+    Helper.close(conn);
+    conn = null;
+  }
 }

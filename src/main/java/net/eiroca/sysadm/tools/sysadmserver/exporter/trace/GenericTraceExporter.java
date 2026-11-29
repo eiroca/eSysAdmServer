@@ -21,7 +21,7 @@ import net.eiroca.sysadm.tools.sysadmserver.exporter.GenericExporter;
 
 public abstract class GenericTraceExporter extends GenericExporter<String, IContext> {
 
-  public GenericTraceExporter(String param_prefix) {
+  public GenericTraceExporter(final String param_prefix) {
     super(param_prefix);
   }
 
