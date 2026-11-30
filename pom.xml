@@ -142,7 +142,7 @@
     <mvn-surefire-plugin.version>3.5.2</mvn-surefire-plugin.version>
     <mvn-versions-plugin.version>2.21.0</mvn-versions-plugin.version>
     <!-- compile & test  -->
-    <junit.version>4.13.2</junit.version>
+    <junit.version>5.11.4</junit.version>
     <servlet.version>4.0.1</servlet.version>
     <maven.compiler.source>${jdk.version}</maven.compiler.source>
     <maven.compiler.target>${jdk.version}</maven.compiler.target>
@@ -301,7 +301,7 @@
   <dependency>
     <groupId>org.junit.jupiter</groupId>
     <artifactId>junit-jupiter</artifactId>
-    <version>5.11.4</version>
+      <version>${junit.version}</version>
     <scope>test</scope>
   </dependency>
   </dependencies>

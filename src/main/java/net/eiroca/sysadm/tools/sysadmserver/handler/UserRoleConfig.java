@@ -18,7 +18,6 @@ package net.eiroca.sysadm.tools.sysadmserver.handler;
 
 import java.util.Properties;
 import java.util.Set;
-import net.eiroca.ext.library.gson.GsonUtil;
 import net.eiroca.library.core.Helper;
 import net.eiroca.library.data.Tags;
 import net.eiroca.sysadm.tools.sysadmserver.collector.GenericRule;

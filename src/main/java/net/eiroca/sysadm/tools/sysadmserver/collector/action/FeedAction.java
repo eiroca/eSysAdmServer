@@ -126,7 +126,7 @@ public class FeedAction extends GenericAction {
 
   public int processRequestParameter(final String namespace, final String[] valuePairs, final SortedMap<String, Object> meta) {
     int rows = 0;
-    if (valuePairs == null) { return rows; }
+    if ((namespace == null) || (valuePairs == null)) { return rows; }
     for (String valuePair : valuePairs) {
       if (valuePair == null) {
         continue;
@@ -169,10 +169,20 @@ public class FeedAction extends GenericAction {
         else {
           metric = subMeasureName;
         }
+        if (metric == null) {
+          continue;
+        }
         Statistic m = SystemContext.measureHandler.getMetric(namespace, metric);
+        if (m == null) {
+          continue;
+        }
         m.addValue(doubleValue);
         if (splitName != null) {
-          m = (Statistic)m.getSplitting(splitName);
+          final Statistic splitMetric = (Statistic)m.getSplitting(splitName);
+          if (splitMetric == null) {
+            continue;
+          }
+          m = splitMetric;
           m.addValue(split, doubleValue);
         }
         if (SystemContext.consumer_metrics != null) {

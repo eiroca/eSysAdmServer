@@ -17,7 +17,9 @@
 package net.eiroca.sysadm.tools.sysadmserver.collector.action;
 
 import java.text.MessageFormat;
+import java.util.concurrent.ConcurrentHashMap;
 import io.javalin.http.Context;
+import net.eiroca.library.metrics.Statistic;
 import net.eiroca.library.server.ResultResponse;
 import net.eiroca.sysadm.tools.sysadmserver.SystemContext;
 import net.eiroca.sysadm.tools.sysadmserver.collector.GenericAction;
@@ -34,10 +36,18 @@ public class MetricAction extends GenericAction {
   @Override
   public Object execute(final String namespace, final Context ctx) throws Exception {
     final ResultResponse<Object> result = new ResultResponse<>(0);
+    if (namespace == null) {
+      result.setStatus(1);
+      result.setMessage("Invalid namespace");
+      return result;
+    }
     result.message = MessageFormat.format("Namespace: {0}", namespace);
     final StringBuilder sb = new StringBuilder(1024);
     sb.append('{');
-    RestUtils.measures2json(sb, SystemContext.measureHandler.getMetrics(namespace));
+    final ConcurrentHashMap<String, Statistic> metrics = SystemContext.measureHandler.getMetrics(namespace);
+    if (metrics != null) {
+      RestUtils.measures2json(sb, metrics);
+    }
     sb.append('}');
     result.setResult(sb.toString());
     return result;

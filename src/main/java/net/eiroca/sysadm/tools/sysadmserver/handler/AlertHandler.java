@@ -110,7 +110,7 @@ public class AlertHandler extends GenericHandler {
         }
       }
       if (context.config_validationLevel > 0) {
-        final int maxLvl = Math.max(context.config_validationLevel, AlertHandler.QUERYDATA.length);
+        final int maxLvl = Math.min(context.config_validationLevel, AlertHandler.QUERYDATA.length);
         for (int i = 0; i < maxLvl; i++) {
           if (alert.tags.get(AlertHandler.QUERYDATA[i]) == null) {
             alert = null;
