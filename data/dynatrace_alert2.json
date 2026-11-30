@@ -1,0 +1,224 @@
+{
+    "affectedEntities": [
+        {
+            "entityId": {
+                "id": "SERVICE-",
+                "type": "SERVICE"
+            },
+            "name": "RMI requests on WebLogic"
+        }
+    ],
+    "displayId": "P-123",
+    "endTime": 123,
+    "entityTags": [
+        {
+            "context": "CONTEXTLESS",
+            "key": "dt.owner",
+            "stringRepresentation": "dt.owner:B2C",
+            "value": "B2C"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.dev.vendor",
+            "stringRepresentation": "it.dev.vendor:XYZ",
+            "value": "XYZ"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.remedy.service",
+            "stringRepresentation": "it.remedy.service:IT",
+            "value": "IT-ABC"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.service",
+            "stringRepresentation": "it.service:ABC",
+            "value": "ABC"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "dt.host_group.id",
+            "stringRepresentation": "dt.host_group.id:ABC.123",
+            "value": "ABC.123"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "dt.cost.product",
+            "stringRepresentation": "dt.cost.product:ABC",
+            "value": "ABC"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.env",
+            "stringRepresentation": "it.env:PROD",
+            "value": "PROD"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.remedy.queue",
+            "stringRepresentation": "it.remedy.queue:AO",
+            "value": "AO-XYZ"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "dt.cost.costcenter",
+            "stringRepresentation": "dt.cost.costcenter:B2C",
+            "value": "B2C"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.ops.ao",
+            "stringRepresentation": "it.ops.ao:AO",
+            "value": "AO-XYZ"
+        }
+    ],
+    "evidenceDetails": {
+        "details": [
+            {
+                "displayName": "Failure rate increase",
+                "endTime": 177435714000,
+                "entity": {
+                    "entityId": {
+                        "id": "SERVICE",
+                        "type": "SERVICE"
+                    },
+                    "name": "RMI requests on WebLogic ABC"
+                },
+                "eventId": "-660903226840000",
+                "eventType": "SERVICE_ERROR_RATE_INCREASED",
+                "evidenceType": "EVENT",
+                "groupingEntity": null,
+                "rootCauseRelevant": false,
+                "startTime": 177435564000
+            },
+            {
+                "displayName": "Failure rate increase",
+                "endTime": 177435714000,
+                "entity": {
+                    "entityId": {
+                        "id": "SERVICE",
+                        "type": "SERVICE"
+                    },
+                    "name": "RMI requests on WebLogic ABC"
+                },
+                "eventId": "66965867899550",
+                "eventType": "SERVICE_ERROR_RATE_INCREASED",
+                "evidenceType": "EVENT",
+                "groupingEntity": null,
+                "rootCauseRelevant": false,
+                "startTime": 177435564000
+            }
+        ],
+        "totalCount": 2
+    },
+    "impactAnalysis": {
+        "impacts": [
+            {
+                "estimatedAffectedUsers": 12,
+                "impactedEntity": {
+                    "entityId": {
+                        "id": "APPLICATION",
+                        "type": "APPLICATION"
+                    },
+                    "name": "RUM UX"
+                },
+                "impactType": "APPLICATION"
+            },
+            {
+                "estimatedAffectedUsers": 13,
+                "impactedEntity": {
+                    "entityId": {
+                        "id": "APPLICATION",
+                        "type": "APPLICATION"
+                    },
+                    "name": "RUM UX2"
+                },
+                "impactType": "APPLICATION"
+            },
+            {
+                "estimatedAffectedUsers": 0,
+                "impactedEntity": {
+                    "entityId": {
+                        "id": "SERVICE",
+                        "type": "SERVICE"
+                    },
+                    "name": "RMI requests on WebLogic ABC"
+                },
+                "impactType": "SERVICE",
+                "numberOfPotentiallyAffectedServiceCalls": 2883
+            },
+            {
+                "estimatedAffectedUsers": 0,
+                "impactedEntity": {
+                    "entityId": {
+                        "id": "SERVICE",
+                        "type": "SERVICE"
+                    },
+                    "name": " osb_server (/ESB/)"
+                },
+                "impactType": "SERVICE",
+                "numberOfPotentiallyAffectedServiceCalls": 9475
+            },
+            {
+                "estimatedAffectedUsers": 0,
+                "impactedEntity": {
+                    "entityId": {
+                        "id": "SERVICE-",
+                        "type": "SERVICE"
+                    },
+                    "name": "web.it on port 1521"
+                },
+                "impactType": "SERVICE",
+                "numberOfPotentiallyAffectedServiceCalls": 2406
+            },
+            {
+                "estimatedAffectedUsers": 20,
+                "impactedEntity": {
+                    "entityId": {
+                        "id": "SERVICE",
+                        "type": "SERVICE"
+                    },
+                    "name": "Shopping"
+                },
+                "impactType": "SERVICE",
+                "numberOfPotentiallyAffectedServiceCalls": 1771
+            }
+        ]
+    },
+    "impactedEntities": [
+        {
+            "entityId": {
+                "id": "SERVICE",
+                "type": "SERVICE"
+            },
+            "name": "RMI requests on WebLogic ABC"
+        }
+    ],
+    "impactLevel": "SERVICES",
+    "managementZones": [
+        {
+            "id": "-710970560",
+            "name": "ABC"
+        }
+    ],
+    "problemFilters": [
+        {
+            "id": "67451860",
+            "name": "AO-XYZ"
+        },
+        {
+            "id": "3e299c98",
+            "name": "DO-B2C"
+        },
+        {
+            "id": "c21f969b",
+            "name": "Default"
+        }
+    ],
+    "problemId": "-660903",
+    "rootCauseEntity": null,
+    "severityLevel": "ERROR",
+    "startTime": 122,
+    "status": "CLOSED",
+    "title": "Failure rate increase"
+}

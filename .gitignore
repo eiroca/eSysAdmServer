@@ -62,11 +62,9 @@ licenses/*.lic
 /config_prod/*
 /prod/*
 /libs/*
-/data/*
-config/eSysAdmServer.lock
+**/eSysAdmServer.lock
 
 **/.classpath
 **/.project
-src/test/java/net/eiroca/sysadm/tools/Test*.java
 .vscode/settings.json
 /.apt_generated_tests/

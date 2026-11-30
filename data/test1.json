@@ -1,0 +1,42 @@
+[
+	{
+		"@timestamp": "2021-09-20T13:47:00.356+02:00",
+		"group": "Probe Statistics",
+		"metric": "Result",
+		"split": "false",
+		"value": 0.0,
+		"tags": [
+			"APP-5",
+			"webserver",
+			"probe",
+			"APP",
+			"APP-BE",
+			"PROD"
+		],
+		"source": "Probe APP BE",
+		"host": "abc.it",
+		"status": "OK"
+	},
+	{
+		"@timestamp": "2021-09-20T13:47:00.356+02:00",
+		"group": "Probe Statistics",
+		"metric": "Result",
+		"split": "true",
+		"splitGroup": "check",
+		"splitName": "APPDB",
+		"value": 0.0,
+		"tags": [
+			"APP-5",
+			"webserver",
+			"probe",
+			"APP",
+			"APP-BE",
+			"PROD"
+		],
+		"source": "Probe APP BE",
+		"host": "abc.it",
+		"status": "OK",
+		"maxval": 0.99,
+		"violation": "Value greather than maximum"
+	}
+]

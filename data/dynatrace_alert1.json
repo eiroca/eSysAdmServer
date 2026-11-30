@@ -1,0 +1,137 @@
+{
+    "affectedEntities": [
+        {
+            "entityId": {
+                "id": "HOST",
+                "type": "PROCESS_GROUP_INSTANCE"
+            },
+            "name": "WebLogic CRMDomain"
+        }
+    ],
+    "displayId": "P-123",
+    "endTime": -1,
+    "entityTags": [
+        {
+            "context": "CONTEXTLESS",
+            "key": "dt.owner",
+            "stringRepresentation": "dt.owner:B2C",
+            "value": "B2C"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.dev.vendor",
+            "stringRepresentation": "it.dev.vendor:XYZ",
+            "value": "XYZ"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.service",
+            "stringRepresentation": "it.service:CRM",
+            "value": "CRM"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.env",
+            "stringRepresentation": "it.env:PROD",
+            "value": "PROD"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.remedy.queue",
+            "stringRepresentation": "it.remedy.queue:AO",
+            "value": "AO-XYZ"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "dt.cost.product",
+            "stringRepresentation": "dt.cost.product:CRM",
+            "value": "CRM"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "dt.cost.costcenter",
+            "stringRepresentation": "dt.cost.costcenter:B2C",
+            "value": "B2C"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.remedy.service",
+            "stringRepresentation": "it.remedy.service:IT-CRM",
+            "value": "IT-CRM"
+        },
+        {
+            "context": "CONTEXTLESS",
+            "key": "it.ops.ao",
+            "stringRepresentation": "it.ops.ao:AO",
+            "value": "AO-XYZ"
+        }
+    ],
+    "evidenceDetails": {
+        "details": [
+            {
+                "displayName": "Service instance failure rate increase",
+                "endTime": -1,
+                "entity": {
+                    "entityId": {
+                        "id": "PROCESS_GROUP_INSTANCE",
+                        "type": "PROCESS_GROUP_INSTANCE"
+                    },
+                    "name": "WebLogic CRMDomain"
+                },
+                "eventId": "790936442737340000",
+                "eventType": "CUSTOM_ALERT",
+                "evidenceType": "EVENT",
+                "groupingEntity": {
+                    "entityId": {
+                        "id": "PROCESS_GROUP",
+                        "type": "PROCESS_GROUP"
+                    },
+                    "name": "WebLogic CRMDomain"
+                },
+                "rootCauseRelevant": false,
+                "startTime": 177365244000
+            }
+        ],
+        "totalCount": 1
+    },
+    "impactAnalysis": {
+        "impacts": [
+        ]
+    },
+    "impactedEntities": [
+        {
+            "entityId": {
+                "id": "PROCESS_GROUP_INSTANCE",
+                "type": "PROCESS_GROUP_INSTANCE"
+            },
+            "name": "WebLogic CRMDomain"
+        }
+    ],
+    "impactLevel": "INFRASTRUCTURE",
+    "managementZones": [
+        {
+            "id": "-91666834",
+            "name": "CRM"
+        }
+    ],
+    "problemFilters": [
+        {
+            "id": "67451860",
+            "name": "AO"
+        },
+        {
+            "id": "3e299c98-",
+            "name": "DO-B2C"
+        },
+        {
+            "id": "c21f969b",
+            "name": "Default"
+        }
+    ],
+    "problemId": "790936442",
+    "rootCauseEntity": null,
+    "severityLevel": "CUSTOM_ALERT",
+    "startTime": 177365274000,
+    "status": "OPEN",
+    "title": "Service instance failure rate increase"
+}
